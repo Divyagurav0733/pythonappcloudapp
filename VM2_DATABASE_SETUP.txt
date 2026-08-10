@@ -1,0 +1,27 @@
+VM2 - DATABASE SERVER
+
+sudo apt update
+sudo apt install -y mysql-server
+sudo systemctl enable mysql
+sudo systemctl start mysql
+
+Run the database setup:
+sudo mysql < database.sql
+
+Allow remote connections:
+sudo nano /etc/mysql/mysql.conf.d/mysqld.cnf
+
+Change:
+bind-address = 127.0.0.1
+
+to:
+bind-address = 0.0.0.0
+
+Then:
+sudo systemctl restart mysql
+sudo ufw allow 3306/tcp
+sudo systemctl status mysql
+
+Test from VM1:
+ping <VM2-IP>
+nc -zv <VM2-IP> 3306

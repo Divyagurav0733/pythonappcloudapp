@@ -1,0 +1,18 @@
+VM1 - APPLICATION SERVER
+
+sudo apt update
+sudo apt install -y python3 python3-pip python3-venv
+cd student_information_2vm_app
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+IMPORTANT: Open app.py and change DB_HOST to the IP address of VM2.
+Example: DB_HOST = "192.168.56.102"
+
+sudo ufw allow 5000/tcp
+python3 app.py
+
+Open from host/laptop:
+http://<VM1-IP>:5000/
+http://<VM1-IP>:5000/students

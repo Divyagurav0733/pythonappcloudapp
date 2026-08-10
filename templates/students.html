@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Records</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <span>StudentHub</span>
+        </div>
+        <a href="{{ url_for('index') }}" class="nav-link">+ Add Student</a>
+    </nav>
+
+    <main class="page">
+        <section class="hero compact">
+            <div>
+                <span class="eyebrow">DATABASE RECORDS</span>
+                <h1>Student Directory</h1>
+                <p>All submitted student information is displayed below.</p>
+            </div>
+            <div class="record-count">{{ students|length }} Records</div>
+        </section>
+
+        <section class="table-card">
+            {% if students %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Student</th>
+                            <th>Age</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Qualification</th>
+                            <th>Course</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for student in students %}
+                        <tr>
+                            <td>#{{ student['id'] }}</td>
+                            <td><strong>{{ student['name'] }}</strong><br><small>{{ student['gender'] or '—' }}</small></td>
+                            <td>{{ student['age'] }}</td>
+                            <td>{{ student['email'] }}</td>
+                            <td>{{ student['contact'] }}</td>
+                            <td><span class="pill">{{ student['qualification'] }}</span></td>
+                            <td>{{ student['course'] or '—' }}</td>
+                        </tr>
+                        <tr class="address-row">
+                            <td></td>
+                            <td colspan="6"><small><strong>Address:</strong> {{ student['address'] }}</small></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+                <div class="empty">
+                    <div class="empty-icon">📋</div>
+                    <h2>No student records yet</h2>
+                    <p>Submit the first student registration to see it here.</p>
+                    <a href="{{ url_for('index') }}" class="submit-btn">Add Student</a>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

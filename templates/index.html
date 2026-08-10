@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <span>StudentHub</span>
+        </div>
+        <a href="{{ url_for('students') }}" class="nav-link">View Students</a>
+    </nav>
+
+    <main class="page">
+        <section class="hero">
+            <div>
+                <span class="eyebrow">STUDENT INFORMATION SYSTEM</span>
+                <h1>Student Registration</h1>
+                <p>Enter student details below. Your information will be securely stored in the application database.</p>
+            </div>
+            <div class="hero-badge">
+                <span>●</span> Database Connected
+            </div>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <section class="card">
+            <div class="card-header">
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Fields marked with <span class="required">*</span> are required.</p>
+                </div>
+            </div>
+
+            <form method="POST" class="form">
+                <div class="form-grid">
+                    <div class="field full">
+                        <label for="name">Full Name <span class="required">*</span></label>
+                        <input type="text" id="name" name="name" placeholder="Enter student's full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="age">Age <span class="required">*</span></label>
+                        <input type="number" id="age" name="age" min="1" max="100" placeholder="e.g. 21" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender">
+                            <option value="">Select gender</option>
+                            <option>Female</option>
+                            <option>Male</option>
+                            <option>Other</option>
+                            <option>Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address <span class="required">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="student@example.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="contact">Contact Number <span class="required">*</span></label>
+                        <input type="tel" id="contact" name="contact" placeholder="Enter contact number" required>
+                    </div>
+
+                    <div class="field full">
+                        <label for="address">Address <span class="required">*</span></label>
+                        <textarea id="address" name="address" rows="3" placeholder="Enter complete residential address" required></textarea>
+                    </div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <div class="section-title">
+                    <h2>Academic Information</h2>
+                    <p>Tell us about the student's current qualification.</p>
+                </div>
+
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="qualification">Highest Qualification <span class="required">*</span></label>
+                        <select id="qualification" name="qualification" required>
+                            <option value="">Select qualification</option>
+                            <option>10th / SSC</option>
+                            <option>12th / HSC</option>
+                            <option>Diploma</option>
+                            <option>BCA</option>
+                            <option>BSc</option>
+                            <option>BCS</option>
+                            <option>BTech / BE</option>
+                            <option>MCA</option>
+                            <option>MSc</option>
+                            <option>MTech / ME</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="course">Current Course / Specialization</label>
+                        <input type="text" id="course" name="course" placeholder="e.g. MCA - Computer Science">
+                    </div>
+                </div>
+
+                <div class="form-footer">
+                    <span class="privacy">🔒 Information is stored locally in SQLite.</span>
+                    <button type="submit" class="submit-btn">
+                        Submit Information <span>→</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
